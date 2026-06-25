@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background-color: #2b2a28; font-family: 'Montserrat', sans-serif; color: #e8e4dc; padding: 20px; display: flex; justify-content: center; }
+        .card { background: #3d3b38; padding: 30px 20px; width: 100%; max-width: 500px; text-align: center; border: 1px solid #5a5550; }
+        
+        .ornament { font-size: 1.5rem; color: #d4af37; margin: 15px 0; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; margin: 0; color: #fff; }
+        .sub-title { font-size: 0.8rem; letter-spacing: 2px; color: #a8a39d; margin-bottom: 20px; }
+        
+        .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+        .time-val { display: block; font-size: 1.4rem; font-weight: 600; color: #fff; }
+        .time-label { font-size: 0.6rem; text-transform: uppercase; }
+        
+        /* Календарь */
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 250px; margin: 20px auto; font-size: 0.8rem; }
+        .heart-date { border: 1px solid #d4af37; border-radius: 50%; padding: 5px; color: #d4af37; }
+        
+        .guest-text { font-style: italic; font-size: 0.9rem; margin: 20px 0; line-height: 1.5; color: #dcdad5; }
+        
+        .btn { display: block; width: 100%; padding: 15px; border: 1px solid #e8e4dc; color: #e8e4dc; text-decoration: none; font-size: 0.8rem; margin-top: 10px; box-sizing: border-box; }
+        .btn-main { background: #e8e4dc; color: #3d3b38; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="ornament">⚜</div>
+        <div class="sub-title">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
+        <h1>Азамат & Эльвира</h1>
+        <div style="font-size: 1rem; margin-top: 10px;">18 июля 2026</div>
+
+        <div class="timer">
+            <div><span class="time-val" id="days">0</span><span class="time-label">дней</span></div>
+            <div><span class="time-val" id="hours">0</span><span class="time-label">часов</span></div>
+            <div><span class="time-val" id="mins">0</span><span class="time-label">мин</span></div>
+            <div><span class="time-val" id="secs">0</span><span class="time-label">сек</span></div>
+        </div>
+
+        <!-- Календарь -->
+        <div class="cal-grid">
+            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            <div></div><div></div><div style="opacity: 0.5;">1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+            <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+            <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="heart-date">18</div><div>19</div>
+        </div>
+
+        <div class="guest-text">
+            Мы создаем этот день для тех, кто нам дорог. Ваше участие — самое важное для нас.
+        </div>
+
+        <div class="ornament">⚜</div>
+
+        <div>
+            <p>Ждем вас в ресторане «Хванчкара»</p>
+            <strong style="font-size: 1.1rem; display: block; margin-bottom: 15px;">г. Балашиха, ул. Советская, д. 36</strong>
+        </div>
+
+        <a href="https://yandex.ru/maps/?text=Балашиха+Советская+36+ресторан+Хванчкара" target="_blank" class="btn">МАРШРУТ</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScAM-3jcv4ljvZYdBEhWWKXGy7QGfvd4V4JeOzcOe_M98i3Bw/viewform?usp=sharing&ouid=116221585021118219584" target="_blank" class="btn btn-main">ПРИНЯТЬ ПРИГЛАШЕНИЕ</a>
+    </div>
+
+    <script>
+        const deadline = new Date("July 18, 2026 00:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const t = deadline - now;
+            document.getElementById("days").innerText = Math.floor(t / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((t % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerText = Math.floor((t % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
